@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#090b0d"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Nightwatch</title><link rel="stylesheet" href="styles.css"></head><body>
+<div id="app">
+ <canvas id="game" aria-label="Nightwatch game"></canvas>
+ <div id="vignette"></div><div id="blood"></div>
+ <header id="hud"><div class="brand">NIGHTWATCH <span id="nightName"></span></div><div id="clock">NIGHT 1 · 18:00</div><div id="resources"><span>▧ <b id="boards">20</b></span><span>◆ <b id="traps">10</b></span></div></header>
+ <aside id="status"><div id="objective">Find shelter. The first watcher arrives.</div><div id="tip">Move close to a window or door to fortify it.</div></aside>
+ <div id="healthPanel"><b id="targetName">HOUSE</b><div class="bar"><i id="healthFill"></i></div><span id="healthText">Select an opening</span></div>
+ <div id="crosshair"></div>
+ <div id="touchLeft"><div id="stick"><i></i></div></div>
+ <div id="touchRight"><button id="lookArea" aria-label="Look"></button></div>
+ <div id="actions"><button id="action" class="action primary">FORTIFY</button><button id="repair" class="action">REPAIR</button><button id="trap" class="action">TRAP</button><button id="bed" class="action">SLEEP</button></div>
+ <div id="prompt"></div>
+</div>
+<div id="menu" class="overlay show"><div class="panel"><p class="kicker">NIGHTWATCH</p><h1 id="menuTitle">LOCK EVERY OPENING</h1><p id="menuText">Five nights. One house. A creature that watches, learns, and comes inside.</p><button id="start" class="mainButton">BEGIN NIGHT 1</button></div></div>
+<div id="inventory" class="overlay"><div class="panel shop"><p class="kicker">FREE SUPPLY TERMINAL</p><h2>Living Room PC</h2><div class="shopGrid"><button data-buy="board">+5 Boards <b>FREE</b></button><button data-buy="trap">+2 Traps <b>FREE</b></button></div><button id="closeShop" class="mainButton">CLOSE</button></div></div>
+<script src="game.js"></script></body></html>
