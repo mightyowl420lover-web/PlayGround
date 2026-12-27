@@ -68,19 +68,17 @@ writeFileSync(join(output, 'index.html'), `<!doctype html>
 NODE
 fi
 
-# Publish deployment metadata only to the worker's metadata directory.
-if [[ -z "${OPENCODE_WEB_DIR:-}" ]]; then
-  echo 'OPENCODE_WEB_DIR is required for deployment metadata.' >&2
-  exit 1
-fi
-run mkdir -p "$OPENCODE_WEB_DIR"
+# Publish deployment metadata to the worker metadata directory at its required path.
+METADATA_DIR="${OPENCODE_WEB_DIR:-/home/runner/work/_temp/omgithub-web}"
+export METADATA_DIR
+run mkdir -p "$METADATA_DIR"
 run node --input-type=module <<'NODE'
 import { writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 const project = resolve(process.env.PROJECT_DIR)
 const directory = resolve(process.env.BUILD_DIR)
 if (!directory.startsWith(project + '/')) throw new Error('Built static directory must be inside PROJECT_DIR.')
-writeFileSync(join(process.env.OPENCODE_WEB_DIR, 'deployment-output.json'), JSON.stringify({ project, directory }))
+writeFileSync(join(process.env.METADATA_DIR, 'deployment-output.json'), JSON.stringify({ project, directory }))
 NODE
 
 # Serve the built directory in the foreground; the controller owns this process.
